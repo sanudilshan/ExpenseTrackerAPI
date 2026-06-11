@@ -1,0 +1,243 @@
+# Expense Tracker API
+
+A secure RESTful Expense Tracker API built using ASP.NET Core Web API, Entity Framework Core, SQL Server, and JWT Authentication. This application allows users to manage their expenses, generate monthly summaries, and access role-based features.
+
+---
+
+## Features
+
+### Authentication & Authorization
+
+* User Registration
+* User Login
+* JWT Token Authentication
+* BCrypt Password Hashing
+* Role-Based Authorization (Admin/User)
+
+### Expense Management
+
+* Create Expense
+* View Expenses
+* View Expense by ID
+* Update Expense
+* Delete Expense
+* Search Expenses by Category
+* Pagination Support
+
+### Reporting
+
+* Monthly Expense Summary by Category
+* LINQ-Based Aggregation Queries
+
+### Additional Features
+
+* Entity Framework Core Code-First Approach
+* SQL Server Integration
+* Data Validation using Data Annotations
+* Swagger/OpenAPI Documentation
+* Dependency Injection
+* Global Exception Handling
+
+---
+
+## Technology Stack
+
+### Backend
+
+* ASP.NET Core 8 Web API
+* C#
+
+### Database
+
+* SQL Server
+* Entity Framework Core
+
+### Security
+
+* JWT Authentication
+* BCrypt Password Hashing
+
+### Documentation
+
+* Swagger / OpenAPI
+
+---
+
+## Project Structure
+
+ExpenseTrackerAPI
+
+├── Controllers
+
+│   ├── AuthController.cs
+
+│   ├── ExpenseController.cs
+
+│   └── AdminController.cs
+
+├── Models
+
+├── DTOs
+
+├── Services
+
+├── Data
+
+├── Migrations
+
+├── Program.cs
+
+└── appsettings.json
+
+---
+
+## API Endpoints
+
+### Authentication
+
+#### Register User
+
+POST /api/auth/register
+
+#### Login User
+
+POST /api/auth/login
+
+---
+
+### Expense Management
+
+#### Create Expense
+
+POST /api/expense
+
+#### Get All Expenses
+
+GET /api/expense
+
+#### Get Expense By ID
+
+GET /api/expense/{id}
+
+#### Update Expense
+
+PUT /api/expense/{id}
+
+#### Delete Expense
+
+DELETE /api/expense/{id}
+
+#### Search Expenses
+
+GET /api/expense/search?category=Food
+
+#### Monthly Summary
+
+GET /api/expense/summary?month=6&year=2026
+
+---
+
+### Admin Endpoints
+
+#### Get All Users
+
+GET /api/admin/users
+
+Requires Admin Role
+
+---
+
+## Database Design
+
+### Users Table
+
+| Column       | Type     |
+| ------------ | -------- |
+| Id           | int      |
+| FullName     | nvarchar |
+| Email        | nvarchar |
+| PasswordHash | nvarchar |
+| Role         | nvarchar |
+
+### Expenses Table
+
+| Column   | Type     |
+| -------- | -------- |
+| Id       | int      |
+| Amount   | decimal  |
+| Category | nvarchar |
+| Notes    | nvarchar |
+| Date     | datetime |
+| UserId   | int      |
+
+Relationship:
+
+One User → Many Expenses
+
+---
+
+## Installation & Setup
+
+### Clone Repository
+
+git clone https://github.com/YOUR_USERNAME/ExpenseTrackerAPI.git
+
+### Configure Database
+
+Update the connection string in appsettings.json.
+
+### Apply Migrations
+
+Update-Database
+
+### Run Application
+
+dotnet run
+
+### Open Swagger
+
+[https://localhost:{port}/swagger](https://localhost:{port}/swagger)
+
+---
+
+## Security Implementation
+
+* Passwords are stored using BCrypt hashing.
+* JWT tokens are used for authentication.
+* Role claims are embedded within JWT tokens.
+* Protected endpoints use Authorize attributes.
+* Admin-only endpoints use Role-Based Authorization.
+
+---
+
+## Key Concepts Demonstrated
+
+* ASP.NET Core Web API
+* RESTful API Design
+* Entity Framework Core
+* SQL Server Integration
+* JWT Authentication
+* BCrypt Password Hashing
+* Dependency Injection
+* LINQ Queries
+* DTO Pattern
+* Code First Migrations
+* Swagger Documentation
+* Role-Based Authorization
+
+---
+
+## Future Improvements
+
+* Angular Frontend Integration
+* Expense Charts & Analytics
+* Export Reports to Excel/PDF
+* Docker Containerization
+* Cloud Deployment
+* Refresh Token Authentication
+
+---
+
+## Author
+
+Developed by Sanu Dilshan as a portfolio project to demonstrate backend development skills using ASP.NET Core and SQL Server.
